@@ -16,7 +16,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/public", "/api/csrf").permitAll()
-                        .requestMatchers("auth/register").permitAll()
+                        .requestMatchers("/auth/register").permitAll()
                         .requestMatchers("/api/admin").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .httpBasic(withDefaults())
