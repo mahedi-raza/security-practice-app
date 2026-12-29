@@ -1,7 +1,7 @@
 package com.mahedi.security_practice_app.exception;
 
 import com.mahedi.security_practice_app.dto.ApiResponse;
-import org.apache.tomcat.websocket.AuthenticationException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

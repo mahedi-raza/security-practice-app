@@ -24,9 +24,21 @@ public class CustomUserDetailsService implements UserDetailsService {
         AppUser user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
 
+        String[] authorities = switch(user.getRole()) {
+            case ADMIN -> new String[]{
+                    "ROLE_ADMIN",
+                    "PROFILE_READ",
+                    "USER_READ"
+            };
+            case USER -> new String[]{
+                    "ROLE_USER",
+                    "PROFILE_READ"
+            };
+
+        };
         return User.withUsername(user.getUsername())
                 .password(user.getPasswordHash())
-                .roles(user.getRole().name())
+                .authorities(authorities)
                 .disabled(!user.isEnabled())
                 .accountLocked(!user.isAccountNonLocked())
                 .accountExpired(!user.isAccountNonExpired())

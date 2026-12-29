@@ -21,6 +21,6 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
-        writer.write(response, 401, ApiResponse.error("Authentiction Required!"));
+        writer.write(response, 401, ApiResponse.error("Authentication Required!"));
     }
 }

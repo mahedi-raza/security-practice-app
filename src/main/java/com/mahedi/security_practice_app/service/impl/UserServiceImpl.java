@@ -7,6 +7,7 @@ import com.mahedi.security_practice_app.entity.AppUser;
 import com.mahedi.security_practice_app.exception.DuplicateUserException;
 import com.mahedi.security_practice_app.repository.UserRepository;
 import com.mahedi.security_practice_app.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,6 +50,9 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
+    @PreAuthorize(
+            "#username == authentication.name or hasAuthority('USER_READ')"
+    )
     @Transactional(readOnly = true)
     public UserResponse getUserProfile(String username) {
         AppUser user = userRepository.findByUsername(username)
